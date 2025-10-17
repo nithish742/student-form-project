@@ -3,20 +3,27 @@ import bodyParser from "body-parser";
 
 const app = express();
 app.use(bodyParser.json());
-app.use(express.static(".")); // Serve files like index.html
+app.use(express.static("."));
 
-// when browser opens localhost:3000
 app.get("/", (req, res) => {
   res.sendFile(process.cwd() + "/index.html");
 });
 
-// when user submits form
 app.post("/student", (req, res) => {
-  const { name, roll } = req.body;
+  const { name, roll, secret } = req.body;
+
+  // Check secret
+  if (!secret || secret !== "mysecret") {
+    return res.status(403).json({ error: "Invalid secret" });
+  }
+
   console.log("Received:", name, roll);
   res.json({ message: `Data received for ${name} (Roll: ${roll})` });
 });
 
-app.listen(3000, () => {
-  console.log("🚀 Student API running on port 3000");
+const PORT = process.env.PORT || 4000; // use the environment port if available
+app.listen(PORT, () => {
+  console.log(`🚀 Student API running on port ${PORT}`);
 });
+
+
