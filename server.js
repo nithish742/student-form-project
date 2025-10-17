@@ -21,7 +21,7 @@ app.post("/student", (req, res) => {
   res.json({ message: `Data received for ${name} (Roll: ${roll})` });
 });
 
-const PORT = process.env.PORT || 4000; // use the environment port if available
+const PORT = process.env.PORT || 5000; // use the environment port if available
 app.listen(PORT, () => {
   console.log(`🚀 Student API running on port ${PORT}`);
 });
